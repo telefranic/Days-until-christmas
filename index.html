@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎄 Days Until Christmas 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #b71c1c, #2e7d32);
+      font-family: "Trebuchet MS", sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .clock {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.5rem;
+    }
+
+    .time {
+      font-size: 1.8rem;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <h1>🎅 Until Christmas 🎄</h1>
+    <div class="time" id="countdown">Loading…</div>
+    <div class="subtitle">Resets every year automatically</div>
+  </div>
+
+  <script>
+    function updateCountdown() {
+      const now = new Date();
+      const currentYear = now.getFullYear();
+
+      // Christmas for this year
+      let christmas = new Date(currentYear, 11, 25, 0, 0, 0);
+
+      // If Christmas has already passed, use next year
+      if (now > christmas) {
+        christmas = new Date(currentYear + 1, 11, 25, 0, 0, 0);
+      }
+
+      const diff = christmas - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").textContent =
+        `${days} days ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
